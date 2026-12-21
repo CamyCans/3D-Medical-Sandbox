@@ -1,0 +1,273 @@
+.inspect-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 30, 40, 0.88);
+  border: 1px solid rgba(76, 176, 196, 0.55);
+  color: #bceef7;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+  z-index: 16;
+  white-space: nowrap;
+}
+
+.inspect-banner.is-visible {
+  opacity: 1;
+}
+
+.crosshair.is-hidden {
+  opacity: 0;
+}
+
+.inspection-panel {
+  width: 332px;
+}
+
+.inspection-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.limb-summary {
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.limb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.limb-row span {
+  color: var(--text-secondary);
+}
+
+.text-danger { color: #ff8a92; }
+.text-warn { color: #f7ce73; }
+.text-accent { color: #8ee0ef; }
+
+.organ-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.organ-chip {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(61, 154, 173, 0.18);
+  color: #a9e5f1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.organ-chip.is-warn {
+  background: rgba(235, 180, 62, 0.22);
+  color: #f7ce73;
+}
+
+.organ-chip.is-damaged {
+  background: rgba(220, 64, 76, 0.26);
+  color: #ff949c;
+}
+
+.med-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.med-btn {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.med-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.med-btn.is-sm {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.med-btn.is-accent {
+  background: rgba(76, 176, 196, 0.24);
+  border-color: rgba(76, 176, 196, 0.55);
+  color: #b7eef8;
+}
+
+.med-btn.is-ok {
+  background: rgba(62, 182, 128, 0.24);
+  border-color: rgba(62, 182, 128, 0.55);
+  color: #a9f0cf;
+}
+
+.med-btn.is-warning {
+  background: rgba(235, 170, 62, 0.22);
+  border-color: rgba(235, 170, 62, 0.52);
+  color: #ffd996;
+}
+
+.wound-item {
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.wound-item.is-focused {
+  background: rgba(240, 161, 74, 0.14);
+  border-left-color: #f0a14a;
+}
+
+.wound-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wound-weapon {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.wound-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0;
+}
+
+.w-badge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.w-badge.is-crit { background: rgba(220, 64, 76, 0.28); color: #ff9ea5; }
+.w-badge.is-warn { background: rgba(235, 180, 62, 0.24); color: #f8d483; }
+.w-badge.is-ok { background: rgba(62, 182, 128, 0.24); color: #9eeec8; }
+.w-badge.is-info { background: rgba(76, 176, 196, 0.24); color: #a7e8f5; }
+
+.wound-organs {
+  font-size: 11px;
+  color: #ff9ea5;
+}
+
+.wound-popover {
+  position: fixed;
+  width: 248px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: rgba(14, 24, 33, 0.94);
+  border: 1px solid rgba(76, 176, 196, 0.52);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 34px rgba(6, 12, 18, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+  transition: opacity 120ms ease, transform 120ms ease;
+  z-index: 22;
+}
+
+.wound-popover.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.wound-popover::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: rgba(14, 24, 33, 0.94);
+  border-left: 1px solid rgba(76, 176, 196, 0.52);
+  border-bottom: 1px solid rgba(76, 176, 196, 0.52);
+  transform: rotate(45deg);
+}
+
+.wound-popover.is-left::before {
+  left: auto;
+  right: -7px;
+  border-left: none;
+  border-bottom: none;
+  border-right: 1px solid rgba(76, 176, 196, 0.52);
+  border-top: 1px solid rgba(76, 176, 196, 0.52);
+}
+
+.popover-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popover-head strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.popover-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-hover);
+}
+
+.popover-close {
+  width: 24px;
+  height: 24px;
+}
+
+.popover-bleed {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.popover-bleed strong {
+  color: var(--text-primary);
+}
+
+.popover-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 2px 0;
+}
